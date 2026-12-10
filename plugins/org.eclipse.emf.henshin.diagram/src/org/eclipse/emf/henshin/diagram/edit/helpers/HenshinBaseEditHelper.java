@@ -9,7 +9,7 @@
  */
 package org.eclipse.emf.henshin.diagram.edit.helpers;
 
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.edit.helpers.GeneratedEditHelperBase;
+import org.eclipse.emf.henshin.diagram.runtime.GeneratedEditHelperBase;
 
 /**
  * @generated

@@ -11,7 +11,7 @@ package org.eclipse.emf.henshin.diagram.part;
 
 import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.core.commands.ExecutionException;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.actions.DefaultLoadResourceAction;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultLoadResourceAction;
 
 /**
  * @generated

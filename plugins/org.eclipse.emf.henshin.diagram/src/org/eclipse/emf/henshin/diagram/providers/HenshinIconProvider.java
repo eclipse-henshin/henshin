@@ -9,8 +9,8 @@
  */
 package org.eclipse.emf.henshin.diagram.providers;
 
+import org.eclipse.emf.henshin.diagram.runtime.DefaultElementTypeIconProvider;
 import org.eclipse.gmf.runtime.common.ui.services.icon.IIconProvider;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.providers.DefaultElementTypeIconProvider;
 
 /**
  * @generated

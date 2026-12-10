@@ -14,12 +14,12 @@ import java.util.Collections;
 import org.eclipse.emf.henshin.diagram.part.HenshinPaletteTools.LongLivingLinkToolEntry;
 import org.eclipse.emf.henshin.diagram.part.HenshinPaletteTools.LongLivingNodeToolEntry;
 import org.eclipse.emf.henshin.diagram.providers.HenshinElementTypes;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultNodeToolEntry;
 import org.eclipse.gef.palette.PaletteContainer;
 import org.eclipse.gef.palette.PaletteGroup;
 import org.eclipse.gef.palette.PaletteRoot;
 import org.eclipse.gef.palette.PaletteSeparator;
 import org.eclipse.gef.palette.ToolEntry;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.part.DefaultNodeToolEntry;
 
 /**
  * @generated

@@ -9,7 +9,7 @@
  */
 package org.eclipse.emf.henshin.diagram.sheet;
 
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.sheet.DefaultPropertySection;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultPropertySection;
 import org.eclipse.ui.views.properties.IPropertySourceProvider;
 
 /**

@@ -9,7 +9,7 @@
  */
 package org.eclipse.emf.henshin.diagram.part;
 
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.part.DefaultModelElementSelectionPage;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultModelElementSelectionPage;
 
 /**
  * Wizard page that allows to select element from model.
