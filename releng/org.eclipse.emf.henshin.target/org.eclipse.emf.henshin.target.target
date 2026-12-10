@@ -19,5 +19,64 @@
 			<unit id="org.eclipse.xtext.sdk.feature.group"/>
 			<repository location="https://download.eclipse.org/releases/2018-12/"/>
 		</location>
+		<location includeDependencyDepth="none" includeSource="true" missingManifest="error" type="Maven">
+			<!-- Required by Nashorn, the versions in the release above are too old -->
+			<dependencies>
+				<dependency>
+					<groupId>org.ow2.asm</groupId>
+					<artifactId>asm</artifactId>
+					<version>9.10.1</version>
+					<type>jar</type>
+				</dependency>
+				<dependency>
+					<groupId>org.ow2.asm</groupId>
+					<artifactId>asm-analysis</artifactId>
+					<version>9.10.1</version>
+					<type>jar</type>
+				</dependency>
+				<dependency>
+					<groupId>org.ow2.asm</groupId>
+					<artifactId>asm-commons</artifactId>
+					<version>9.10.1</version>
+					<type>jar</type>
+				</dependency>
+				<dependency>
+					<groupId>org.ow2.asm</groupId>
+					<artifactId>asm-tree</artifactId>
+					<version>9.10.1</version>
+					<type>jar</type>
+				</dependency>
+				<dependency>
+					<groupId>org.ow2.asm</groupId>
+					<artifactId>asm-util</artifactId>
+					<version>9.10.1</version>
+					<type>jar</type>
+				</dependency>
+			</dependencies>
+		</location>
+		<location includeDependencyDepth="none" includeSource="true" missingManifest="generate" type="Maven">
+			<!-- Nashorn JavaScript engine, no longer part of the JDK since Java 15 and not available as OSGi bundle -->
+			<dependencies>
+				<dependency>
+					<groupId>org.openjdk.nashorn</groupId>
+					<artifactId>nashorn-core</artifactId>
+					<version>15.7</version>
+					<type>jar</type>
+				</dependency>
+			</dependencies>
+			<instructions><![CDATA[
+				Bundle-Name:           OpenJDK Nashorn
+				Bundle-Vendor:         OpenJDK
+				version:               ${version_cleanup;${mvnVersion}}
+				Bundle-SymbolicName:   org.openjdk.nashorn
+				Bundle-Version:        ${version}
+				Bundle-RequiredExecutionEnvironment: JavaSE-11
+				Export-Package:        org.openjdk.nashorn.api.scripting;version="${version}", org.openjdk.nashorn.api.tree;version="${version}"
+				Import-Package:        org.objectweb.asm.*;version="[7.3.1,10)", jdk.*;resolution:=optional, sun.misc;resolution:=optional, *
+				-noextraheaders:       true
+				-noimportjava:         true
+				-removeheaders:        Ant-Version, Archiver-Version, Build-Jdk, Built-By, Created-By, Tool
+			]]></instructions>
+		</location>
 	</locations>
 </target>
