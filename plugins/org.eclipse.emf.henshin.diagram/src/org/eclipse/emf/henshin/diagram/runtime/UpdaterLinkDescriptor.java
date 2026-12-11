@@ -47,9 +47,9 @@ public class UpdaterLinkDescriptor extends UpdaterNodeDescriptor {
 		mySemanticAdapter = new IAdaptable() {
 
 			@Override
-			public Object getAdapter(@SuppressWarnings("rawtypes") Class adapter) {
+			public <T> T getAdapter(Class<T> adapter) {
 				if (IElementType.class.equals(adapter)) {
-					return elementType;
+					return adapter.cast(elementType);
 				}
 				return null;
 			}

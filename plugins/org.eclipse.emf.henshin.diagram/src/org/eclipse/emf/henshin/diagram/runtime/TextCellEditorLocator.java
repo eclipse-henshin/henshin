@@ -37,7 +37,7 @@ public class TextCellEditorLocator implements CellEditorLocator {
 		if (getWrapLabel().isTextWrapOn() && getWrapLabel().getText().length() > 0) {
 			rect.setSize(new Dimension(text.computeSize(rect.width, SWT.DEFAULT)));
 		} else {
-			int avr = FigureUtilities.getFontMetrics(text.getFont()).getAverageCharWidth();
+			int avr = (int) FigureUtilities.getFontMetrics(text.getFont()).getAverageCharacterWidth();
 			rect.setSize(new Dimension(text.computeSize(SWT.DEFAULT, SWT.DEFAULT)).expand(avr * 2, 0));
 		}
 		if (!rect.equals(new Rectangle(text.getBounds()))) {
