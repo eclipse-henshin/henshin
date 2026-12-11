@@ -28,6 +28,7 @@ import org.eclipse.emf.henshin.variability.matcher.VariabilityAwareMatcher;
 import org.eclipse.emf.henshin.variability.tests.parameterized.create.TestCreator;
 import org.eclipse.emf.henshin.variability.tests.parameterized.data.TestResult;
 import org.eclipse.emf.henshin.variability.tests.parameterized.data.VBTestData;
+import org.junit.Assume;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -82,6 +83,9 @@ public class VBEngineParameterizedTest {
 	 */
 	@Test
 	public void testVBEngine() throws Exception {
+		String disabledReason = data.getDisabledReason();
+		Assume.assumeTrue("Disabled: " + disabledReason, disabledReason == null);
+
 		EngineImpl engine = new EngineImpl();
 		EGraphImpl graph = new EGraphImpl(data.getResource());
 		Map<String, Boolean> configuration = data.getConfiguration();

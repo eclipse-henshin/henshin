@@ -30,6 +30,12 @@ public class TestApplication {
 	Collection<TestResult> results;
 
 	/**
+	 * Optional: if set, the test is skipped and this text is reported as the
+	 * reason, e.g. for a test that fails nondeterministically
+	 */
+	String disabled;
+
+	/**
 	 * @return the rule
 	 */
 	public String getRule() {
@@ -55,5 +61,13 @@ public class TestApplication {
 	 */
 	public Collection<TestResult> getResults() {
 		return results;
+	}
+
+	/**
+	 * @return the reason why this test is disabled, or {@code null} if it is
+	 *         enabled
+	 */
+	public String getDisabled() {
+		return disabled;
 	}
 }
