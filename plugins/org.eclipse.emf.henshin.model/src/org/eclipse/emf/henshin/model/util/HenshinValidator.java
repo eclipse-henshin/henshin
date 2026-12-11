@@ -19,6 +19,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.script.Compilable;
 import javax.script.ScriptException;
 
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
@@ -807,7 +808,7 @@ public class HenshinValidator extends EObjectValidator {
 		if (expression.length() == 0) {
 			return;
 		}
-		if (SCRIPT_ENGINE.getEngine() == null) {
+		if (!(SCRIPT_ENGINE.getEngine() instanceof Compilable)) {
 			return;
 		}
 		StringBuilder function = new StringBuilder();
@@ -829,11 +830,13 @@ public class HenshinValidator extends EObjectValidator {
 		function.append(") {\n");
 		function.append("return\n" + expression + ";\n");
 		function.append("}\n");
-		// System.out.println(function);
+		// The script is only compiled, never evaluated: validation runs automatically, e.g. when a diagram is
+		// opened, and must not execute code from the model. Wrapping the expression in a function that is never
+		// called does not prevent this on its own, since the expression can close the function and add statements.
+		// Java imports are not needed for this, as they only matter when the expression is executed.
 		synchronized (SCRIPT_ENGINE) {
 			try {
-				SCRIPT_ENGINE.eval(function.toString(),
-						(unit instanceof Rule) ? ((Rule) unit).getAllJavaImports() : new ArrayList<String>());
+				((Compilable) SCRIPT_ENGINE.getEngine()).compile(function.toString());
 			} catch (ScriptException e) {
 				String msg = (e.getMessage() != null)
 						? e.getMessage().replaceFirst(
