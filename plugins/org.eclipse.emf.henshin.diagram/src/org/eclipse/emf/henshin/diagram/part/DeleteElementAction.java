@@ -9,7 +9,7 @@
  */
 package org.eclipse.emf.henshin.diagram.part;
 
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.actions.DefaultDeleteElementAction;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultDeleteElementAction;
 import org.eclipse.ui.IWorkbenchPart;
 
 /**

@@ -16,8 +16,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.script.ScriptEngine;
-import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
+
+import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 
 /**
  * Script engine wrapper for automatic handling of Java imports.
@@ -66,7 +67,21 @@ public class ScriptEngineWrapper {
 	 * @param globalImports List of global Java imports.
 	 */
 	public ScriptEngineWrapper(String[] globalImports) {
-		this(new ScriptEngineManager().getEngineByName("JavaScript"), globalImports);
+		this(createJavaScriptEngine(), globalImports);
+	}
+
+	/**
+	 * Creates a new JavaScript engine, backed by the Nashorn engine shipped with Henshin.
+	 * <p>
+	 * The engine is created directly instead of being looked up by a {@link javax.script.ScriptEngineManager}, because
+	 * the latter relies on the thread context class loader, which in an OSGi runtime usually cannot see the Nashorn
+	 * bundle's service registration.
+	 * </p>
+	 * 
+	 * @return A new JavaScript engine.
+	 */
+	public static ScriptEngine createJavaScriptEngine() {
+		return new NashornScriptEngineFactory().getScriptEngine();
 	}
 
 	/**

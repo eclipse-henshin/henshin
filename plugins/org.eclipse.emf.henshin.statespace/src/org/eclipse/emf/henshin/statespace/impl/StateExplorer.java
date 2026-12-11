@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 import javax.script.ScriptEngine;
-import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
 
 import org.eclipse.core.runtime.NullProgressMonitor;
@@ -31,6 +30,7 @@ import org.eclipse.emf.henshin.interpreter.Match;
 import org.eclipse.emf.henshin.interpreter.RuleApplication;
 import org.eclipse.emf.henshin.model.Node;
 import org.eclipse.emf.henshin.model.Rule;
+import org.eclipse.emf.henshin.model.util.ScriptEngineWrapper;
 import org.eclipse.emf.henshin.statespace.EqualityHelper;
 import org.eclipse.emf.henshin.statespace.Model;
 import org.eclipse.emf.henshin.statespace.Path;
@@ -536,8 +536,7 @@ public class StateExplorer {
 		 * @param stateSpace State space.
 		 */
 		public ModelPostProcessor(StateSpace stateSpace) {
-			ScriptEngineManager manager = new ScriptEngineManager();
-			engine = manager.getEngineByName("JavaScript");
+			engine = ScriptEngineWrapper.createJavaScriptEngine();
 			script = stateSpace.getProperties().get("postProcessor");
 			if (script!=null && script.trim().length()==0) {
 				script = null;

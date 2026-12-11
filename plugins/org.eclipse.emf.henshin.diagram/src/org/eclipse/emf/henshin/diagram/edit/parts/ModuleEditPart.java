@@ -12,10 +12,10 @@ package org.eclipse.emf.henshin.diagram.edit.parts;
 import org.eclipse.emf.henshin.diagram.edit.policies.ModuleCanonicalEditPolicy;
 import org.eclipse.emf.henshin.diagram.edit.policies.ModuleItemSemanticEditPolicy;
 import org.eclipse.emf.henshin.diagram.part.HenshinVisualIDRegistry;
+import org.eclipse.emf.henshin.diagram.runtime.CreationEditPolicyWithCustomReparent;
 import org.eclipse.gmf.runtime.diagram.ui.editparts.DiagramEditPart;
 import org.eclipse.gmf.runtime.diagram.ui.editpolicies.EditPolicyRoles;
 import org.eclipse.gmf.runtime.notation.View;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.edit.policies.reparent.CreationEditPolicyWithCustomReparent;
 
 /**
  * @generated

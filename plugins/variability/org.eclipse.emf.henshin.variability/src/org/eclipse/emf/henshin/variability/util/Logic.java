@@ -7,8 +7,9 @@ import java.util.Map;
 import java.util.Stack;
 
 import javax.script.ScriptEngine;
-import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
+
+import org.eclipse.emf.henshin.model.util.ScriptEngineWrapper;
 
 /**
  * 
@@ -317,7 +318,7 @@ public class Logic {
 	}
 
 	public static Boolean reduce(String pc, List<String> trueFeatures, List<String> falseFeatures) throws ScriptException {
-		ScriptEngine engine = new ScriptEngineManager().getEngineByName("JavaScript");
+		ScriptEngine engine = ScriptEngineWrapper.createJavaScriptEngine();
 		for(String trueFeature : trueFeatures) {
 			engine.put(trueFeature, Boolean.TRUE);
 		}

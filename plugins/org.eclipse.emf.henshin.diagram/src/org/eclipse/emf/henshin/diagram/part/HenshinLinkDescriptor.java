@@ -10,8 +10,8 @@
 package org.eclipse.emf.henshin.diagram.part;
 
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.henshin.diagram.runtime.UpdaterLinkDescriptor;
 import org.eclipse.gmf.runtime.emf.type.core.IElementType;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.update.UpdaterLinkDescriptor;
 
 /**
  * @generated

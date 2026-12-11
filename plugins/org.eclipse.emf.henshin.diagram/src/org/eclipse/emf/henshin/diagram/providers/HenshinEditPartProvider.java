@@ -12,7 +12,7 @@ package org.eclipse.emf.henshin.diagram.providers;
 import org.eclipse.emf.henshin.diagram.edit.parts.HenshinEditPartFactory;
 import org.eclipse.emf.henshin.diagram.edit.parts.ModuleEditPart;
 import org.eclipse.emf.henshin.diagram.part.HenshinVisualIDRegistry;
-import org.eclipse.papyrus.infra.gmfdiag.tooling.runtime.providers.DefaultEditPartProvider;
+import org.eclipse.emf.henshin.diagram.runtime.DefaultEditPartProvider;
 
 /**
  * @generated
