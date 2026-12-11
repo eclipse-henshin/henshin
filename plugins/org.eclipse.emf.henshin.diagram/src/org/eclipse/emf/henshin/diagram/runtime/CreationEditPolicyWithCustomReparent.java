@@ -30,7 +30,7 @@ import org.eclipse.gmf.runtime.emf.type.core.requests.MoveRequest;
 import org.eclipse.gmf.runtime.notation.View;
 
 /**
- * @see #237059, backported to GMF from UML2Tools 
+ * Backported to GMF from UML2Tools, see Eclipse bug 237059.
  */
 public class CreationEditPolicyWithCustomReparent extends CreationEditPolicy {
 
