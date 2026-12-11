@@ -16,7 +16,12 @@ pipeline {
 		stage('Build') {
 			steps {
 				sh '''
-					mvn clean verify -P strict-jdk,javadoc --fail-at-end -Dmaven.test.failure.ignore=true \
+					PROFILES=strict-jdk,javadoc
+					# Sign the jars of builds that are published, see the eclipse-sign profile in pom.xml
+					if [ "$BRANCH_NAME" = master ] || [ -n "$TAG_NAME" ]; then
+						PROFILES=$PROFILES,eclipse-sign
+					fi
+					mvn clean verify -P $PROFILES --fail-at-end -Dmaven.test.failure.ignore=true \
 						--batch-mode --no-transfer-progress --threads 1C
 				'''
 			}

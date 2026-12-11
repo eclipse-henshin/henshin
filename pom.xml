@@ -264,6 +264,51 @@
 				</plugins>
 			</build>
 		</profile>
+		<profile>
+			<id>eclipse-sign</id>
+			<!-- Signs all jars built here (bundles, sources and features) with the Eclipse Foundation's
+				certificate, using the Eclipse signing service. That service is only reachable from the
+				Eclipse Foundation's Jenkins, so the Jenkinsfile activates this profile there.
+				- https://eclipse.dev/cbi/signing-services/maven-plugins/
+			-->
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.eclipse.cbi.maven.plugins</groupId>
+						<artifactId>eclipse-jarsigner-plugin</artifactId>
+						<version>1.5.8</version>
+						<executions>
+							<execution>
+								<id>sign-jars</id>
+								<phase>package</phase>
+								<goals>
+									<goal>sign</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+					<plugin>
+						<!-- Signing changes the jars, so the p2 metadata (which holds their checksums)
+							must be created after signing, not in the package phase as usual -->
+						<groupId>org.eclipse.tycho</groupId>
+						<artifactId>tycho-p2-plugin</artifactId>
+						<executions>
+							<execution>
+								<id>attach-p2-metadata</id>
+								<phase>verify</phase>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+			<pluginRepositories>
+				<pluginRepository>
+					<!-- The eclipse-jarsigner-plugin is not available from Maven Central -->
+					<id>cbi-releases</id>
+					<url>https://repo.eclipse.org/content/repositories/cbi-releases/</url>
+				</pluginRepository>
+			</pluginRepositories>
+		</profile>
 	</profiles>
 
 	<distributionManagement>
