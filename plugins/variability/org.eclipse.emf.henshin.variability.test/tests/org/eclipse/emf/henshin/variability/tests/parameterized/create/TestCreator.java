@@ -71,7 +71,7 @@ public class TestCreator {
 					continue;
 				}
 				tests.add(new VBTestData(expectFile.getName(), rule, configuration, model.eResource(),
-						application.getResults()));
+						application.getResults(), application.getDisabled()));
 			}
 			return tests;
 		} catch (NullPointerException e) {

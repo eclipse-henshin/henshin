@@ -38,21 +38,29 @@ public class VBTestData {
 	private final String description;
 
 	/**
+	 * The reason why the test is disabled, or {@code null} if it is enabled
+	 */
+	private final String disabledReason;
+
+	/**
 	 * Creates a new instance
-	 * 
-	 * @param description   A short description of the test
-	 * @param rule          The rule
-	 * @param configuration A (partial) feature configuration
-	 * @param resource      The model
-	 * @param expect        The expected outcome
+	 *
+	 * @param description    A short description of the test
+	 * @param rule           The rule
+	 * @param configuration  A (partial) feature configuration
+	 * @param resource       The model
+	 * @param expect         The expected outcome
+	 * @param disabledReason The reason why the test is disabled, or {@code null}
+	 *                       if it is enabled
 	 */
 	public VBTestData(String description, Rule rule, Map<String, Boolean> configuration, Resource resource,
-			Collection<TestResult> expect) {
+			Collection<TestResult> expect, String disabledReason) {
 		this.description = description;
 		this.rule = rule;
 		this.resource = resource;
 		this.expect = expect;
 		this.configuration = configuration;
+		this.disabledReason = disabledReason;
 	}
 
 	/**
@@ -89,5 +97,13 @@ public class VBTestData {
 	 */
 	public Collection<TestResult> getExpect() {
 		return expect;
+	}
+
+	/**
+	 * @return the reason why the test is disabled, or {@code null} if it is
+	 *         enabled
+	 */
+	public String getDisabledReason() {
+		return disabledReason;
 	}
 }
