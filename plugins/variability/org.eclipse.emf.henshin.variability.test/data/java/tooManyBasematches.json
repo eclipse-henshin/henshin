@@ -4,6 +4,7 @@
 		{
 			"rule": "preserve",
 			"model": "model2.xmi",
+			"disabled": "Flaky: the number of matches is nondeterministic (e.g. 11 instead of 121 in PR #4)",
 			"results": [
 				{
 					"kind": "MODEL_SIZE",
