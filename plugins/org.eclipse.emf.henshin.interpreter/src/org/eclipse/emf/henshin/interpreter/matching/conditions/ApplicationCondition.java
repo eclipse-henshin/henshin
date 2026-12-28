@@ -97,7 +97,10 @@ public class ApplicationCondition implements IFormula {
 			}
 			
 			// Evaluate formula:
-			return formula.eval();
+			boolean result = formula.eval();
+			// An interrupted nested search reports "no match", which would make a NAC
+			// look satisfied, so do not accept a match found during an interrupt.
+			return result && !Thread.currentThread().isInterrupted();
 			
 		}
 		
