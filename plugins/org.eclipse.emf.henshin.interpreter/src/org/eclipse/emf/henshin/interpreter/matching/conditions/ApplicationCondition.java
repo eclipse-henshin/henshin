@@ -78,6 +78,10 @@ public class ApplicationCondition implements IFormula {
 	 * Finds a match for the variable at the given index in the LHS-variables vector.
 	 */
 	protected boolean findMatch(int index) {
+		// Stop looking for matches if the current thread has been interrupted.
+		if (Thread.currentThread().isInterrupted()) {
+			return false;		
+		}
 		
 		// Matched all variables?
 		if (index==variables.size()) {
@@ -93,7 +97,10 @@ public class ApplicationCondition implements IFormula {
 			}
 			
 			// Evaluate formula:
-			return formula.eval();
+			boolean result = formula.eval();
+			// An interrupted nested search reports "no match", which would make a NAC
+			// look satisfied, so do not accept a match found during an interrupt.
+			return result && !Thread.currentThread().isInterrupted();
 			
 		}
 		
