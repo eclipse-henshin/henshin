@@ -13,17 +13,47 @@ pipeline {
 		jdk 'temurin-jdk17-latest'
 	}
 	stages {
+		stage('Import signing key') {
+			// Henshin's PGP key, used by the eclipse-sign profile in p2updatesite/pom.xml.
+			// Only for builds that are published: pull requests must not get access to it.
+			when {
+				anyOf {
+					branch 'master'
+					buildingTag()
+				}
+			}
+			steps {
+				withCredentials([file(credentialsId: 'secret-subkeys.asc', variable: 'KEYRING')]) {
+					sh 'gpg --batch --import "${KEYRING}"'
+					sh '''
+						for fpr in $(gpg --list-keys --with-colons | awk -F: '/fpr:/ {print $10}' | sort -u); do
+							printf '5\\ny\\n' | gpg --batch --command-fd 0 --expert --edit-key "$fpr" trust
+						done
+					'''
+				}
+			}
+		}
 		stage('Build') {
 			steps {
-				sh '''
-					PROFILES=strict-jdk,javadoc
-					# Sign the jars of builds that are published, see the eclipse-sign profile in pom.xml
-					if [ "$BRANCH_NAME" = master ] || [ -n "$TAG_NAME" ]; then
-						PROFILES=$PROFILES,eclipse-sign
-					fi
-					mvn clean verify -P $PROFILES --fail-at-end -Dmaven.test.failure.ignore=true \
-						--batch-mode --no-transfer-progress --threads 1C
-				'''
+				script {
+					def build = '''
+						mvn clean verify -P $PROFILES --fail-at-end -Dmaven.test.failure.ignore=true \
+							--batch-mode --no-transfer-progress --threads 1C
+					'''
+					if (env.BRANCH_NAME == 'master' || env.TAG_NAME) {
+						// Published builds are signed: the jars with the Eclipse Foundation certificate (eclipse-sign
+						// profile in pom.xml) and the rest of the update site with Henshin's PGP key (p2updatesite/pom.xml)
+						withCredentials([string(credentialsId: 'gpg-passphrase', variable: 'MAVEN_GPG_PASSPHRASE')]) {
+							withEnv(['PROFILES=strict-jdk,javadoc,eclipse-sign']) {
+								sh build
+							}
+						}
+					} else {
+						withEnv(['PROFILES=strict-jdk,javadoc']) {
+							sh build
+						}
+					}
+				}
 			}
 			post {
 				always {

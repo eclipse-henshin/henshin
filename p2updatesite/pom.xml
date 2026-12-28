@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The update site is otherwise built pomless, from category.xml. This pom only exists to
+  add the PGP signing below, which must run in this module only.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.eclipse.emf.henshin</groupId>
+		<artifactId>parent</artifactId>
+		<version>1.9.0-SNAPSHOT</version>
+	</parent>
+	<artifactId>p2updatesite</artifactId>
+	<packaging>eclipse-repository</packaging>
+	<name>[updatesite] p2updatesite</name>
+
+	<profiles>
+		<profile>
+			<!-- Same id as the profile in the parent pom that jar-signs Henshin's own jars -->
+			<id>eclipse-sign</id>
+			<build>
+				<plugins>
+					<plugin>
+						<!-- Adds PGP signatures to the update site for artifacts that have no valid jar
+							signature. The key and its passphrase (MAVEN_GPG_PASSPHRASE) are provided by
+							the Eclipse Foundation's Jenkins, see the Jenkinsfile.
+							- https://tycho.eclipseprojects.io/doc/latest/tycho-gpg-plugin/sign-p2-artifacts-mojo.html
+						-->
+						<groupId>org.eclipse.tycho</groupId>
+						<artifactId>tycho-gpg-plugin</artifactId>
+						<version>${tycho-version}</version>
+						<executions>
+							<execution>
+								<id>pgp-sign</id>
+								<goals>
+									<goal>sign-p2-artifacts</goal>
+								</goals>
+								<configuration>
+									<!-- Henshin's project key, signed by the Eclipse webmaster key
+										(https://keyserver.ubuntu.com/pks/lookup?op=vindex&amp;search=0x41E3FA3A98D31355) -->
+									<keyname>41E3FA3A98D31355</keyname>
+									<skipIfJarsigned>true</skipIfJarsigned>
+									<forceSignature>
+										<!-- From Orbit, with a jar signature whose certificate has expired -->
+										<bundle>de.tuberlin.eecs.agg</bundle>
+									</forceSignature>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+</project>
