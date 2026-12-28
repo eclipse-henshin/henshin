@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-Vendor: %providerName
-Bundle-SymbolicName: org.eclipse.emf.henshin.interpreter.debug;singleton:=true
+Bundle-SymbolicName: org.eclipse.emf.henshin.interpreter.debug
 Bundle-Version: 1.9.0.qualifier
 Automatic-Module-Name: org.eclipse.emf.henshin.interpreter.debug
 Bundle-Localization: plugin

@@ -305,22 +305,22 @@
   <extension
         point="org.eclipse.debug.core.breakpoints">
      <breakpoint
-           class="org.eclipse.emf.henshin.interpreter.matching.conditions.ValueBreakpoint"
+           class="org.eclipse.emf.henshin.interpreter.matching.conditions.debug.ValueBreakpoint"
            id="org.eclipse.emf.henshin.model"
            markerType="org.eclipse.emf.henshin.interpreter.matching.conditions.ValueBreakpoint">
      </breakpoint>
      <breakpoint
-           class="org.eclipse.emf.henshin.interpreter.matching.conditions.VariableBreakpoint"
+           class="org.eclipse.emf.henshin.interpreter.matching.conditions.debug.VariableBreakpoint"
            id="org.eclipse.emf.henshin.model"
            markerType="org.eclipse.emf.henshin.interpreter.matching.conditions.VariableBreakpoint">
      </breakpoint>
      <breakpoint
-           class="org.eclipse.emf.henshin.interpreter.matching.conditions.ConstraintTypeBreakpoint"
+           class="org.eclipse.emf.henshin.interpreter.matching.conditions.debug.ConstraintTypeBreakpoint"
            id="org.eclipse.emf.henshin.model"
            markerType="org.eclipse.emf.henshin.interpreter.matching.conditions.ConstraintTypeBreakpoint">
      </breakpoint>
      <breakpoint
-           class="org.eclipse.emf.henshin.interpreter.matching.conditions.ConstraintInstanceBreakpoint"
+           class="org.eclipse.emf.henshin.interpreter.matching.conditions.debug.ConstraintInstanceBreakpoint"
            id="org.eclipse.emf.henshin.model"
            markerType="org.eclipse.emf.henshin.interpreter.matching.conditions.ConstraintInstanceBreakpoint">
      </breakpoint>
